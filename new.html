@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Healthy Habits Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5faf6;
+            color: #214d3b;
+        }
+
+        /* Navigation */
+
+        nav {
+            height: 70px;
+            background: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 8%;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #214d3b;
+            margin-left: 30px;
+        }
+
+        /* Welcome Section */
+
+        .welcome {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .welcome-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #36a568;
+        }
+
+        .tagline {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            max-width: 600px;
+            margin: auto;
+
+            font-size: 17px;
+            line-height: 1.6;
+
+            color: #60786d;
+        }
+
+        /* Get Started Button */
+
+        button {
+            margin-top: 30px;
+
+            padding: 14px 35px;
+
+            background: #36a568;
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            font-size: 17px;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #27834e;
+        }
+
+        /* Habit Icons */
+
+        .habits {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+
+            margin-top: 60px;
+
+            flex-wrap: wrap;
+        }
+
+        .habit {
+            width: 150px;
+
+            background: white;
+
+            padding: 22px 10px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+            transition: 0.3s;
+        }
+
+        .habit:hover {
+            transform: translateY(-7px);
+        }
+
+        .habit-icon {
+            width: 65px;
+            height: 65px;
+
+            margin: auto;
+            margin-bottom: 12px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 32px;
+
+            background: #e5f6eb;
+        }
+
+        .habit h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .habit p {
+            font-size: 12px;
+            color: #71877c;
+        }
+
+        /* Bottom Text */
+
+        .bottom-text {
+            text-align: center;
+
+            margin-top: 45px;
+
+            color: #71877c;
+
+            font-size: 14px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .tagline {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .habits {
+                gap: 15px;
+            }
+
+            .habit {
+                width: 135px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">
+            🌿 Healthy Habits
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Login</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Welcome -->
+
+    <section class="welcome">
+
+        <div class="welcome-icon">
+            🌱
+        </div>
+
+        <h1>
+            Healthy Habits
+            <span>Dashboard</span>
+        </h1>
+
+        <p class="tagline">
+            Small habits. Better days.
+        </p>
+
+        <p class="description">
+            Build a healthier daily routine by tracking
+            your habits, setting personal goals, and
+            watching your progress grow.
+        </p>
+
+        <button onclick="startTracking()">
+            Get Started →
+        </button>
+
+    </section>
+
+
+    <!-- Habit Logos -->
+
+    <section class="habits">
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                😴
+            </div>
+
+            <h3>Sleep Schedule</h3>
+
+            <p>Track your sleep</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                👣
+            </div>
+
+            <h3>Step Count</h3>
+
+            <p>Track your steps</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                📱
+            </div>
+
+            <h3>Screen Time</h3>
+
+            <p>Balance your screen use</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                🏃
+            </div>
+
+            <h3>Exercise</h3>
+
+            <p>Stay active</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                💧
+            </div>
+
+            <h3>Water Intake</h3>
+
+            <p>Stay hydrated</p>
+
+        </div>
+
+    </section>
+
+
+    <p class="bottom-text">
+        Track your habits. See your progress. Grow every day. 🌿
+    </p>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        function startTracking() {
+
+            alert("Let's start building your healthy habits! 🌱");
+
+        }
+
+    </script>
+
+</body>
+</html>

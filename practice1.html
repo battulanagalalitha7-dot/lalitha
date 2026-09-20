@@ -1,0 +1,1376 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Healthy Habits Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5faf6;
+            color: #214d3b;
+        }
+
+
+        /* ================= NAVIGATION ================= */
+
+        nav {
+            height: 70px;
+            background: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 8%;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #214d3b;
+            margin-left: 30px;
+        }
+
+
+        /* ================= PAGE 1 ================= */
+
+        .welcome {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .welcome-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #36a568;
+        }
+
+        .tagline {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            max-width: 600px;
+            margin: auto;
+
+            font-size: 17px;
+            line-height: 1.6;
+
+            color: #60786d;
+        }
+
+
+        /* BUTTON */
+
+        button {
+            margin-top: 30px;
+
+            padding: 14px 35px;
+
+            background: #36a568;
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            font-size: 17px;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #27834e;
+        }
+
+
+        /* ================= HABIT ICONS ================= */
+
+        .habits {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+
+            margin-top: 60px;
+
+            flex-wrap: wrap;
+        }
+
+        .habit {
+            width: 150px;
+
+            background: white;
+
+            padding: 22px 10px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+            transition: 0.3s;
+        }
+
+        .habit:hover {
+            transform: translateY(-7px);
+        }
+
+        .habit-icon {
+            width: 65px;
+            height: 65px;
+
+            margin: auto;
+            margin-bottom: 12px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 32px;
+
+            background: #e5f6eb;
+        }
+
+        .habit h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .habit p {
+            font-size: 12px;
+            color: #71877c;
+        }
+
+        .bottom-text {
+            text-align: center;
+
+            margin-top: 45px;
+
+            color: #71877c;
+
+            font-size: 14px;
+            padding-bottom: 30px;
+        }
+
+
+        /* ================= COMMON PAGE ================= */
+
+        .page {
+            display: none;
+
+            min-height: calc(100vh - 70px);
+
+            padding: 60px 20px;
+
+            text-align: center;
+        }
+
+        .page-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .page-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .page-container h2 {
+            font-size: 38px;
+            color: #214d3b;
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            color: #71877c;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+
+        /* ================= PAGE 2 ================= */
+
+        .goals-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .goal-row {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 17px;
+
+            margin-bottom: 12px;
+
+            background: #f5faf6;
+
+            border-radius: 15px;
+        }
+
+        .goal-name {
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            text-align: left;
+        }
+
+        .goal-icon {
+            width: 50px;
+            height: 50px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            background: #e5f6eb;
+
+            border-radius: 50%;
+
+            font-size: 25px;
+        }
+
+        .goal-name h3 {
+            font-size: 16px;
+
+            color: #214d3b;
+
+            margin-bottom: 4px;
+        }
+
+        .goal-name p {
+            font-size: 12px;
+
+            color: #71877c;
+        }
+
+        .goal-input {
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+        }
+
+        .goal-input input {
+            width: 100px;
+
+            padding: 10px;
+
+            border: 1px solid #c8d8cf;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            text-align: center;
+
+            outline: none;
+        }
+
+        .goal-input input:focus {
+            border-color: #36a568;
+        }
+
+        .goal-input span {
+            font-size: 12px;
+
+            color: #71877c;
+
+            width: 50px;
+
+            text-align: left;
+        }
+
+
+        /* ================= PAGE 3 ================= */
+
+        .daily-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .daily-row {
+            text-align: left;
+
+            margin-bottom: 20px;
+        }
+
+        .daily-row label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+
+            color: #214d3b;
+        }
+
+        .daily-row input {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #c8d8cf;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .daily-row input:focus {
+            border-color: #36a568;
+        }
+
+
+        /* ================= PAGE 4 ================= */
+
+        .progress-card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .progress-item {
+            margin-bottom: 22px;
+
+            text-align: left;
+        }
+
+        .progress-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 7px;
+
+            font-size: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+
+            height: 18px;
+
+            background: #e3eee7;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+
+            width: 0%;
+
+            background: #36a568;
+
+            border-radius: 20px;
+        }
+
+        .total-progress {
+            margin-top: 30px;
+
+            padding: 20px;
+
+            background: #e5f6eb;
+
+            border-radius: 15px;
+
+            color: #214d3b;
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .tagline {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .habits {
+                gap: 15px;
+            }
+
+            .habit {
+                width: 135px;
+            }
+
+            .page-container h2 {
+                font-size: 30px;
+            }
+
+            .goal-row {
+                padding: 12px;
+            }
+
+            .goal-name h3 {
+                font-size: 14px;
+            }
+
+            .goal-name p {
+                font-size: 11px;
+            }
+
+            .goal-input input {
+                width: 70px;
+            }
+
+            .goal-input span {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- PAGE 1 : WELCOME -->
+<!-- ================================================= -->
+
+<div id="page1">
+
+    <nav>
+
+        <div class="logo">
+            🌿 Healthy Habits
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Login</a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="welcome">
+
+        <div class="welcome-icon">
+            🌱
+        </div>
+
+        <h1>
+            Healthy Habits
+            <span>Dashboard</span>
+        </h1>
+
+        <p class="tagline">
+            Small habits. Better days.
+        </p>
+
+        <p class="description">
+            Build a healthier daily routine by tracking
+            your habits, setting personal goals, and
+            watching your progress grow.
+        </p>
+
+        <button onclick="startTracking()">
+            Get Started →
+        </button>
+
+    </section>
+
+
+    <section class="habits">
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                😴
+            </div>
+
+            <h3>Sleep Schedule</h3>
+
+            <p>Track your sleep</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                👣
+            </div>
+
+            <h3>Step Count</h3>
+
+            <p>Track your steps</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                📱
+            </div>
+
+            <h3>Screen Time</h3>
+
+            <p>Balance your screen use</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                🏃
+            </div>
+
+            <h3>Exercise</h3>
+
+            <p>Stay active</p>
+
+        </div>
+
+
+        <div class="habit">
+
+            <div class="habit-icon">
+                💧
+            </div>
+
+            <h3>Water Intake</h3>
+
+            <p>Stay hydrated</p>
+
+        </div>
+
+
+    </section>
+
+
+    <p class="bottom-text">
+
+        Track your habits. See your progress. Grow every day. 🌿
+
+    </p>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- PAGE 2 : SET GOALS -->
+<!-- ================================================= -->
+
+<section id="goalsPage" class="page">
+
+    <div class="page-container">
+
+        <div class="page-icon">
+            🎯
+        </div>
+
+        <h2>
+            Set Your Daily Goals
+        </h2>
+
+        <p class="page-description">
+            Set your personal targets for a healthy day.
+        </p>
+
+
+        <div class="goals-card">
+
+
+            <div class="goal-row">
+
+                <div class="goal-name">
+
+                    <div class="goal-icon">
+                        💧
+                    </div>
+
+                    <div>
+                        <h3>Water Intake</h3>
+                        <p>Daily water goal</p>
+                    </div>
+
+                </div>
+
+                <div class="goal-input">
+
+                    <input
+                        type="number"
+                        id="waterGoal"
+                        placeholder="3"
+                        min="0"
+                    >
+
+                    <span>Litres</span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="goal-row">
+
+                <div class="goal-name">
+
+                    <div class="goal-icon">
+                        😴
+                    </div>
+
+                    <div>
+                        <h3>Sleep Duration</h3>
+                        <p>Hours of sleep</p>
+                    </div>
+
+                </div>
+
+                <div class="goal-input">
+
+                    <input
+                        type="number"
+                        id="sleepGoal"
+                        placeholder="8"
+                        min="0"
+                    >
+
+                    <span>Hours</span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="goal-row">
+
+                <div class="goal-name">
+
+                    <div class="goal-icon">
+                        👣
+                    </div>
+
+                    <div>
+                        <h3>Step Count</h3>
+                        <p>Daily walking goal</p>
+                    </div>
+
+                </div>
+
+                <div class="goal-input">
+
+                    <input
+                        type="number"
+                        id="stepsGoal"
+                        placeholder="10000"
+                        min="0"
+                    >
+
+                    <span>Steps</span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="goal-row">
+
+                <div class="goal-name">
+
+                    <div class="goal-icon">
+                        🏃
+                    </div>
+
+                    <div>
+                        <h3>Exercise</h3>
+                        <p>Daily activity goal</p>
+                    </div>
+
+                </div>
+
+                <div class="goal-input">
+
+                    <input
+                        type="number"
+                        id="exerciseGoal"
+                        placeholder="45"
+                        min="0"
+                    >
+
+                    <span>Minutes</span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="goal-row">
+
+                <div class="goal-name">
+
+                    <div class="goal-icon">
+                        📱
+                    </div>
+
+                    <div>
+                        <h3>Screen Time</h3>
+                        <p>Maximum daily usage</p>
+                    </div>
+
+                </div>
+
+                <div class="goal-input">
+
+                    <input
+                        type="number"
+                        id="screenGoal"
+                        placeholder="4"
+                        min="0"
+                    >
+
+                    <span>Hours</span>
+
+                </div>
+
+            </div>
+
+
+            <button onclick="saveGoals()">
+                Continue →
+            </button>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- PAGE 3 : TODAY'S DATA -->
+<!-- ================================================= -->
+
+<section id="dailyPage" class="page">
+
+    <div class="page-container">
+
+        <div class="page-icon">
+            📊
+        </div>
+
+        <h2>
+            Enter Today's Progress
+        </h2>
+
+        <p class="page-description">
+            Enter what you achieved today.
+        </p>
+
+
+        <div class="daily-card">
+
+
+            <div class="daily-row">
+
+                <label>
+                    💧 Water consumed (Litres)
+                </label>
+
+                <input
+                    type="number"
+                    id="waterToday"
+                    placeholder="Example: 2.5"
+                    min="0"
+                >
+
+            </div>
+
+
+            <div class="daily-row">
+
+                <label>
+                    😴 Sleep duration (Hours)
+                </label>
+
+                <input
+                    type="number"
+                    id="sleepToday"
+                    placeholder="Example: 7"
+                    min="0"
+                >
+
+            </div>
+
+
+            <div class="daily-row">
+
+                <label>
+                    👣 Steps completed
+                </label>
+
+                <input
+                    type="number"
+                    id="stepsToday"
+                    placeholder="Example: 8000"
+                    min="0"
+                >
+
+            </div>
+
+
+            <div class="daily-row">
+
+                <label>
+                    🏃 Exercise completed (Minutes)
+                </label>
+
+                <input
+                    type="number"
+                    id="exerciseToday"
+                    placeholder="Example: 30"
+                    min="0"
+                >
+
+            </div>
+
+
+            <div class="daily-row">
+
+                <label>
+                    📱 Screen time (Hours)
+                </label>
+
+                <input
+                    type="number"
+                    id="screenToday"
+                    placeholder="Example: 3"
+                    min="0"
+                >
+
+            </div>
+
+
+            <button onclick="calculateProgress()">
+                Calculate My Progress →
+            </button>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- PAGE 4 : PROGRESS -->
+<!-- ================================================= -->
+
+<section id="progressPage" class="page">
+
+    <div class="page-container">
+
+        <div class="page-icon">
+            🌱
+        </div>
+
+        <h2>
+            Today's Health Progress
+        </h2>
+
+        <p class="page-description">
+            Here's how you did today.
+        </p>
+
+
+        <div class="progress-card">
+
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>💧 Water Intake</span>
+
+                    <span id="waterPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="waterBar"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>😴 Sleep</span>
+
+                    <span id="sleepPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="sleepBar"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>👣 Steps</span>
+
+                    <span id="stepsPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="stepsBar"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>🏃 Exercise</span>
+
+                    <span id="exercisePercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="exerciseBar"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>📱 Screen Time</span>
+
+                    <span id="screenPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="screenBar"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="total-progress">
+
+                Today's Overall Progress:
+                <span id="totalPercent">
+                    0%
+                </span>
+
+            </div>
+
+
+            <button onclick="backToDaily()">
+                Enter Again
+            </button>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+
+/* PAGE 1 → PAGE 2 */
+
+function startTracking() {
+
+    document.getElementById("page1").style.display = "none";
+
+    document.getElementById("goalsPage").style.display = "block";
+
+}
+
+
+
+/* PAGE 2 → PAGE 3 */
+
+function saveGoals() {
+
+    let water =
+        document.getElementById("waterGoal").value;
+
+    let sleep =
+        document.getElementById("sleepGoal").value;
+
+    let steps =
+        document.getElementById("stepsGoal").value;
+
+    let exercise =
+        document.getElementById("exerciseGoal").value;
+
+    let screen =
+        document.getElementById("screenGoal").value;
+
+
+    if (
+        water === "" ||
+        sleep === "" ||
+        steps === "" ||
+        exercise === "" ||
+        screen === ""
+    ) {
+
+        alert("Please enter all your daily goals.");
+
+        return;
+
+    }
+
+
+    if (
+        water <= 0 ||
+        sleep <= 0 ||
+        steps <= 0 ||
+        exercise <= 0 ||
+        screen <= 0
+    ) {
+
+        alert("Goals must be greater than zero.");
+
+        return;
+
+    }
+
+
+    document.getElementById("goalsPage").style.display = "none";
+
+    document.getElementById("dailyPage").style.display = "block";
+
+}
+
+
+
+/* PAGE 3 → PAGE 4 */
+
+function calculateProgress() {
+
+
+    let waterGoal =
+        Number(document.getElementById("waterGoal").value);
+
+    let sleepGoal =
+        Number(document.getElementById("sleepGoal").value);
+
+    let stepsGoal =
+        Number(document.getElementById("stepsGoal").value);
+
+    let exerciseGoal =
+        Number(document.getElementById("exerciseGoal").value);
+
+    let screenGoal =
+        Number(document.getElementById("screenGoal").value);
+
+
+    let waterToday =
+        Number(document.getElementById("waterToday").value);
+
+    let sleepToday =
+        Number(document.getElementById("sleepToday").value);
+
+    let stepsToday =
+        Number(document.getElementById("stepsToday").value);
+
+    let exerciseToday =
+        Number(document.getElementById("exerciseToday").value);
+
+    let screenToday =
+        Number(document.getElementById("screenToday").value);
+
+
+
+    if (
+        document.getElementById("waterToday").value === "" ||
+        document.getElementById("sleepToday").value === "" ||
+        document.getElementById("stepsToday").value === "" ||
+        document.getElementById("exerciseToday").value === "" ||
+        document.getElementById("screenToday").value === ""
+    ) {
+
+        alert("Please enter all of today's values.");
+
+        return;
+
+    }
+
+
+
+    /* Achievement based habits */
+
+    let waterPercent =
+        (waterToday / waterGoal) * 100;
+
+    let sleepPercent =
+        (sleepToday / sleepGoal) * 100;
+
+    let stepsPercent =
+        (stepsToday / stepsGoal) * 100;
+
+    let exercisePercent =
+        (exerciseToday / exerciseGoal) * 100;
+
+
+
+    /* Screen time */
+
+    let screenPercent;
+
+    if (screenToday <= screenGoal) {
+
+        screenPercent = 100;
+
+    } else {
+
+        screenPercent =
+            (screenGoal / screenToday) * 100;
+
+    }
+
+
+
+    /* Maximum 100% */
+
+    waterPercent =
+        Math.min(waterPercent, 100);
+
+    sleepPercent =
+        Math.min(sleepPercent, 100);
+
+    stepsPercent =
+        Math.min(stepsPercent, 100);
+
+    exercisePercent =
+        Math.min(exercisePercent, 100);
+
+    screenPercent =
+        Math.min(screenPercent, 100);
+
+
+
+    /* Overall average */
+
+    let totalPercent =
+        (
+            waterPercent +
+            sleepPercent +
+            stepsPercent +
+            exercisePercent +
+            screenPercent
+        ) / 5;
+
+
+
+    /* Display percentages */
+
+    document.getElementById("waterPercent").innerText =
+        Math.round(waterPercent) + "%";
+
+    document.getElementById("sleepPercent").innerText =
+        Math.round(sleepPercent) + "%";
+
+    document.getElementById("stepsPercent").innerText =
+        Math.round(stepsPercent) + "%";
+
+    document.getElementById("exercisePercent").innerText =
+        Math.round(exercisePercent) + "%";
+
+    document.getElementById("screenPercent").innerText =
+        Math.round(screenPercent) + "%";
+
+    document.getElementById("totalPercent").innerText =
+        Math.round(totalPercent) + "%";
+
+
+
+    /* Progress bars */
+
+    document.getElementById("waterBar").style.width =
+        waterPercent + "%";
+
+    document.getElementById("sleepBar").style.width =
+        sleepPercent + "%";
+
+    document.getElementById("stepsBar").style.width =
+        stepsPercent + "%";
+
+    document.getElementById("exerciseBar").style.width =
+        exercisePercent + "%";
+
+    document.getElementById("screenBar").style.width =
+        screenPercent + "%";
+
+
+
+    /* Show Page 4 */
+
+    document.getElementById("dailyPage").style.display = "none";
+
+    document.getElementById("progressPage").style.display = "block";
+
+}
+
+
+
+/* PAGE 4 → PAGE 3 */
+
+function backToDaily() {
+
+    document.getElementById("progressPage").style.display = "none";
+
+    document.getElementById("dailyPage").style.display = "block";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
+```

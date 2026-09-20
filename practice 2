@@ -1,0 +1,1183 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Healthy Habits Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5faf6;
+            color: #214d3b;
+        }
+
+        /* ================= NAVIGATION ================= */
+
+        nav {
+            height: 70px;
+            background: white;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 8%;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #214d3b;
+            margin-left: 30px;
+        }
+
+
+        /* ================= COMMON PAGE ================= */
+
+        .page {
+            min-height: 100vh;
+
+            padding: 80px 20px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-bottom: 1px solid #dfe9e3;
+        }
+
+        .page-container {
+            width: 700px;
+            max-width: 95%;
+
+            text-align: center;
+        }
+
+        .page-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #36a568;
+        }
+
+        h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #60786d;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        button {
+            margin-top: 30px;
+
+            padding: 14px 35px;
+
+            background: #36a568;
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            font-size: 17px;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #27834e;
+        }
+
+
+        /* ================= PAGE 1 ================= */
+
+        .welcome {
+            min-height: calc(100vh - 70px);
+
+            text-align: center;
+
+            padding: 80px 20px 40px;
+        }
+
+        .welcome-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .tagline {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+
+        /* ================= HABIT CARDS ================= */
+
+        .habits {
+            display: flex;
+            justify-content: center;
+
+            gap: 25px;
+
+            margin-top: 60px;
+
+            flex-wrap: wrap;
+        }
+
+        .habit {
+            width: 150px;
+
+            background: white;
+
+            padding: 22px 10px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+            transition: 0.3s;
+        }
+
+        .habit:hover {
+            transform: translateY(-7px);
+        }
+
+        .habit-icon {
+            width: 65px;
+            height: 65px;
+
+            margin: auto;
+            margin-bottom: 12px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 32px;
+
+            background: #e5f6eb;
+        }
+
+        .habit h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .habit p {
+            font-size: 12px;
+            color: #71877c;
+        }
+
+        .bottom-text {
+            text-align: center;
+
+            margin-top: 45px;
+
+            color: #71877c;
+
+            font-size: 14px;
+
+            padding-bottom: 30px;
+        }
+
+
+        /* ================= PAGE 2 - GOALS ================= */
+
+        .goals-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+            margin-top: 30px;
+        }
+
+        .goal-row {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 17px;
+
+            margin-bottom: 12px;
+
+            background: #f5faf6;
+
+            border-radius: 15px;
+        }
+
+        .goal-name {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            text-align: left;
+        }
+
+        .goal-icon {
+
+            width: 50px;
+            height: 50px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            background: #e5f6eb;
+
+            border-radius: 50%;
+
+            font-size: 25px;
+        }
+
+        .goal-name h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .goal-name p {
+            font-size: 12px;
+            color: #71877c;
+        }
+
+        .goal-input {
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+        }
+
+        .goal-input input {
+
+            width: 100px;
+
+            padding: 10px;
+
+            border: 1px solid #c8d8cf;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            text-align: center;
+        }
+
+        .goal-input span {
+
+            font-size: 12px;
+
+            color: #71877c;
+        }
+
+
+        /* ================= PAGE 3 - DAILY INPUT ================= */
+
+        .daily-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+            margin-top: 30px;
+        }
+
+        .daily-row {
+
+            text-align: left;
+
+            margin-bottom: 20px;
+        }
+
+        .daily-row label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+        }
+
+        .daily-row input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #c8d8cf;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+
+        /* ================= PAGE 4 - PROGRESS ================= */
+
+        .progress-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+            margin-top: 30px;
+        }
+
+        .progress-item {
+
+            margin-bottom: 22px;
+
+            text-align: left;
+        }
+
+        .progress-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 7px;
+
+            font-size: 15px;
+        }
+
+        .progress-bar {
+
+            width: 100%;
+
+            height: 18px;
+
+            background: #e3eee7;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+        .progress-fill {
+
+            height: 100%;
+
+            width: 70%;
+
+            background: #36a568;
+
+            border-radius: 20px;
+        }
+
+        .total-progress {
+
+            margin-top: 30px;
+
+            padding: 20px;
+
+            background: #e5f6eb;
+
+            border-radius: 15px;
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        /* ================= PAGE 5 - ABOUT ================= */
+
+        .about-card {
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+
+            margin-top: 30px;
+        }
+
+        .about-card p {
+
+            color: #60786d;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            h1 {
+                font-size: 38px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            .tagline {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .habits {
+                gap: 15px;
+            }
+
+            .habit {
+                width: 135px;
+            }
+
+            .goal-row {
+                padding: 12px;
+            }
+
+            .goal-input input {
+                width: 70px;
+            }
+
+            .goal-input span {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- PAGE 1 : WELCOME -->
+    <!-- ================================================= -->
+
+    <nav>
+
+        <div class="logo">
+            🌿 Healthy Habits
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#goals">Goals</a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="welcome" id="home">
+
+        <div class="welcome-icon">
+            🌱
+        </div>
+
+        <h1>
+            Healthy Habits
+            <span>Dashboard</span>
+        </h1>
+
+        <p class="tagline">
+            Small habits. Better days.
+        </p>
+
+        <p class="description">
+            Build a healthier daily routine by tracking
+            your habits, setting personal goals, and
+            watching your progress grow.
+        </p>
+
+        <button>
+            Get Started →
+        </button>
+
+
+        <section class="habits">
+
+            <div class="habit">
+
+                <div class="habit-icon">
+                    😴
+                </div>
+
+                <h3>Sleep Schedule</h3>
+
+                <p>Track your sleep</p>
+
+            </div>
+
+
+            <div class="habit">
+
+                <div class="habit-icon">
+                    👣
+                </div>
+
+                <h3>Step Count</h3>
+
+                <p>Track your steps</p>
+
+            </div>
+
+
+            <div class="habit">
+
+                <div class="habit-icon">
+                    📱
+                </div>
+
+                <h3>Screen Time</h3>
+
+                <p>Balance your screen use</p>
+
+            </div>
+
+
+            <div class="habit">
+
+                <div class="habit-icon">
+                    🏃
+                </div>
+
+                <h3>Exercise</h3>
+
+                <p>Stay active</p>
+
+            </div>
+
+
+            <div class="habit">
+
+                <div class="habit-icon">
+                    💧
+                </div>
+
+                <h3>Water Intake</h3>
+
+                <p>Stay hydrated</p>
+
+            </div>
+
+        </section>
+
+
+        <p class="bottom-text">
+            Track your habits. See your progress.
+            Grow every day. 🌿
+        </p>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- PAGE 2 : SET DAILY GOALS -->
+    <!-- ================================================= -->
+
+    <section class="page" id="goals">
+
+        <div class="page-container">
+
+            <div class="page-icon">
+                🎯
+            </div>
+
+            <h2>
+                Set Your Daily Goals
+            </h2>
+
+            <p class="description">
+                Set your personal targets for a healthy day.
+            </p>
+
+
+            <div class="goals-card">
+
+
+                <div class="goal-row">
+
+                    <div class="goal-name">
+
+                        <div class="goal-icon">
+                            💧
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Water Intake
+                            </h3>
+
+                            <p>
+                                Daily water goal
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="goal-input">
+
+                        <input type="number"
+                               placeholder="3">
+
+                        <span>
+                            Litres
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="goal-row">
+
+                    <div class="goal-name">
+
+                        <div class="goal-icon">
+                            😴
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Sleep Duration
+                            </h3>
+
+                            <p>
+                                Hours of sleep
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="goal-input">
+
+                        <input type="number"
+                               placeholder="8">
+
+                        <span>
+                            Hours
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="goal-row">
+
+                    <div class="goal-name">
+
+                        <div class="goal-icon">
+                            👣
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Step Count
+                            </h3>
+
+                            <p>
+                                Daily walking goal
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="goal-input">
+
+                        <input type="number"
+                               placeholder="10000">
+
+                        <span>
+                            Steps
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="goal-row">
+
+                    <div class="goal-name">
+
+                        <div class="goal-icon">
+                            🏃
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Exercise
+                            </h3>
+
+                            <p>
+                                Daily activity goal
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="goal-input">
+
+                        <input type="number"
+                               placeholder="45">
+
+                        <span>
+                            Minutes
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="goal-row">
+
+                    <div class="goal-name">
+
+                        <div class="goal-icon">
+                            📱
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Screen Time
+                            </h3>
+
+                            <p>
+                                Maximum daily usage
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="goal-input">
+
+                        <input type="number"
+                               placeholder="4">
+
+                        <span>
+                            Hours
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button>
+                    Save Goals
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- PAGE 3 : TODAY'S DATA -->
+    <!-- ================================================= -->
+
+    <section class="page">
+
+        <div class="page-container">
+
+            <div class="page-icon">
+                📊
+            </div>
+
+            <h2>
+                Enter Today's Progress
+            </h2>
+
+            <p class="description">
+                Enter what you achieved today.
+            </p>
+
+
+            <div class="daily-card">
+
+
+                <div class="daily-row">
+
+                    <label>
+                        💧 Water Consumed
+                    </label>
+
+                    <input type="number"
+                           placeholder="Example: 2.5 Litres">
+
+                </div>
+
+
+                <div class="daily-row">
+
+                    <label>
+                        😴 Sleep Duration
+                    </label>
+
+                    <input type="number"
+                           placeholder="Example: 7 Hours">
+
+                </div>
+
+
+                <div class="daily-row">
+
+                    <label>
+                        👣 Steps Completed
+                    </label>
+
+                    <input type="number"
+                           placeholder="Example: 8000 Steps">
+
+                </div>
+
+
+                <div class="daily-row">
+
+                    <label>
+                        🏃 Exercise Completed
+                    </label>
+
+                    <input type="number"
+                           placeholder="Example: 30 Minutes">
+
+                </div>
+
+
+                <div class="daily-row">
+
+                    <label>
+                        📱 Screen Time
+                    </label>
+
+                    <input type="number"
+                           placeholder="Example: 3 Hours">
+
+                </div>
+
+
+                <button>
+                    Calculate Progress →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- PAGE 4 : HEALTH PROGRESS -->
+    <!-- ================================================= -->
+
+    <section class="page">
+
+        <div class="page-container">
+
+            <div class="page-icon">
+                🌱
+            </div>
+
+            <h2>
+                Today's Health Progress
+            </h2>
+
+            <p class="description">
+                Here's how you did today.
+            </p>
+
+
+            <div class="progress-card">
+
+
+                <div class="progress-item">
+
+                    <div class="progress-header">
+
+                        <span>
+                            💧 Water Intake
+                        </span>
+
+                        <span>
+                            75%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                             style="width:75%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="progress-item">
+
+                    <div class="progress-header">
+
+                        <span>
+                            😴 Sleep
+                        </span>
+
+                        <span>
+                            88%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                             style="width:88%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="progress-item">
+
+                    <div class="progress-header">
+
+                        <span>
+                            👣 Steps
+                        </span>
+
+                        <span>
+                            80%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                             style="width:80%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="progress-item">
+
+                    <div class="progress-header">
+
+                        <span>
+                            🏃 Exercise
+                        </span>
+
+                        <span>
+                            65%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                             style="width:65%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="progress-item">
+
+                    <div class="progress-header">
+
+                        <span>
+                            📱 Screen Time
+                        </span>
+
+                        <span>
+                            90%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"
+                             style="width:90%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="total-progress">
+
+                    Today's Overall Progress:
+                    79.6%
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- PAGE 5 : ABOUT -->
+    <!-- ================================================= -->
+
+    <section class="page" id="about">
+
+        <div class="page-container">
+
+            <div class="page-icon">
+                🌿
+            </div>
+
+            <h2>
+                About Healthy Habits
+            </h2>
+
+            <p class="description">
+                Understand your daily habits and build
+                a healthier routine.
+            </p>
+
+
+            <div class="about-card">
+
+                <p>
+                    Healthy Habits Dashboard is a simple
+                    platform designed to help users monitor
+                    their daily lifestyle habits.
+                </p>
+
+                <p>
+                    Users can set their personal goals for
+                    water intake, sleep, steps, exercise,
+                    and screen time.
+                </p>
+
+                <p>
+                    At the end of the day, users enter what
+                    they actually achieved and receive an
+                    overall progress percentage.
+                </p>
+
+                <p>
+                    The goal is to make healthy habits easier
+                    to understand, track, and improve.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</body>
+
+</html>
+```
